@@ -1,0 +1,126 @@
+#garage {
+  position: relative;
+  color: var(--fg);
+  background: var(--bg);
+  --garage-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --garage-serif: 'IM Fell English', Georgia, 'Songti SC', serif;
+}
+#garage .ng-feed-section {padding: clamp(80px,10vw,150px) 0}
+.ng-camera-wrap {width: min(1120px, calc(100% - 64px)); margin: auto}
+.ng-camera-head {display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 30px}
+#garage .ng-kicker {display: block; font: 600 12px var(--garage-mono); letter-spacing: .11em; text-transform: uppercase; color: var(--accent)}
+#garage .ng-camera-head h2 {margin: 12px 0 0; font-size: clamp(36px,5vw,74px); line-height: 1.04; letter-spacing: -.052em; color: inherit}
+.ng-camera-head .ng-hud-tag {font: 500 11px var(--garage-mono); letter-spacing: .13em; text-transform: uppercase}
+#garage-camera {position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 16 / 9; border: 1px solid #625f57; background: #101417; color: #e6e9e5}
+.ng-camera-image {position:absolute;inset:0;filter:saturate(.28) contrast(1.1) brightness(.83);animation:ng-flick 5s infinite steps(1)}
+.ng-camera-image > img,.ng-camera-image > canvas {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+#garage-camera::before {content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 48%, transparent 39%, #121315aa)}
+.ng-hud {position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(12px,2vw,26px); font:500 clamp(9px,1vw,13px)/1.5 var(--garage-mono); letter-spacing:.04em; text-shadow:0 1px 3px #000}
+.ng-hud-row {display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.ng-hud-rec::before {content:''; display:inline-block; width:.65em;height:.65em; margin-right:.6em; border-radius:50%; background:#e53a31; animation: ng-blink 1.2s steps(1) infinite}
+.ng-hud-motion {color:#ff8178; opacity:0; transition:opacity .24s}
+.ng-hud-clock {white-space:nowrap}
+.ng-interference {position:absolute; inset:0; z-index:3; opacity:0; pointer-events:none; background:#a3aba3; mix-blend-mode:hard-light}
+.ng-camera-note {display:flex; align-items:baseline; gap:16px; margin:14px 0 0; min-height:1.7em; font:500 clamp(11px,1.25vw,14px)/1.5 var(--garage-mono)}
+.ng-camera-note time {font-weight:700}
+.ng-camera-note.is-alert {color:var(--accent)}
+
+#garage-log, #garage-eyes, #garage-end {position:relative; isolation:isolate; color:#e0dcd5}
+#garage-log {height:320vh; background:var(--bg)}
+#garage-eyes {height:260vh; background:var(--bg)}
+#garage-end {height:240vh; background:var(--bg)}
+#garage .ng-stick {height:100vh; width:100%; position:sticky; top:0; display:grid; place-items:center; overflow:hidden}
+.ng-term {width:min(820px,calc(100% - 52px)); font:400 clamp(12px,1.5vw,16px)/1.55 var(--garage-mono); color:#bfc8c6}
+.ng-term-title {font-size:.8em; text-transform:uppercase; letter-spacing:.12em; color:#899590; border-bottom:1px solid #343a3b; margin-bottom:1.5em; padding-bottom:1em}
+.ng-line {opacity:0; white-space:pre-wrap; overflow-wrap:anywhere}
+.ng-line.on {opacity:1}
+.ng-line.ng-warn {color:#e2b46b}
+.ng-line.ng-red {color:#dc594b}
+.ng-line.ng-big {font-size:clamp(22px,3vw,44px);line-height:1.25;margin-top:.35em}
+.ng-cursor {display:inline-block;width:.6em;height:1.05em;background:#abb5b1;animation:ng-blink 1s steps(1) infinite}
+.ng-eye-array {
+  position:relative; width:min(88vw,920px,104vh); aspect-ratio:4 / 2.85;
+  margin-top:min(48px,5vh); isolation:isolate;
+  background:radial-gradient(ellipse at 50% 32%,#09090b 4%,#0d090a80 40%,transparent 70%);
+}
+.ng-eye-trace {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ng-engraving {stroke:#8a453b;stroke-width:.86}
+.ng-engraving-faint {stroke:#4f302e;stroke-width:.54}
+.ng-eye {position:absolute;width:14%;aspect-ratio:96 / 50;transform:translate(-50%,-50%);pointer-events:none}
+.ng-eye svg {display:block;width:100%;height:100%;overflow:visible}
+.ng-eye-aperture {transform:scaleY(var(--o,0));transform-origin:48px 25px}
+.ng-pupil {transform:translate(var(--x,0px),var(--y,0px))}
+.ng-eye-words {
+  position:absolute; left:50%; top:34%; transform:translate(-50%,-50%); width:44%; text-align:center;
+  color:#e1d8c9; font-family:var(--garage-serif); text-shadow:0 2px 9px #000;
+}
+.ng-eye-words p {font-size:clamp(16px,2.2vw,32px);line-height:1.28;margin:0;opacity:0;transition:opacity 1.2s;color:inherit;text-wrap:balance}
+.ng-eye-words p.on {opacity:1}
+.ng-eye-words p:last-child {color:#d57866}
+@media(max-width:700px) {
+  .ng-eye-array {width:min(94vw,96vh);aspect-ratio:4 / 3.55}
+  .ng-eye-words p {font-size:clamp(16px,3.7vw,23px);line-height:1.33}
+}
+.ng-reflection {width:min(72vw,690px);aspect-ratio:2.8/1;position:relative;display:grid;place-items:center;border-radius:28% 28% 18% 18% / 39% 39% 50% 50%;border:7px solid #171819;outline:1px solid #3c3b3b;box-shadow:inset 0 -10px 24px #000,0 18px 80px #000;background:radial-gradient(ellipse at 50% 40%,#55524d -42%,#17181a 46%,#070809);overflow:hidden}
+.ng-reflection::after {content:'';position:absolute;inset:0;background:linear-gradient(162deg,#d4d8ce17,transparent 23%,transparent 69%,#78797012);pointer-events:none}
+.ng-mirror-face,.ng-reflection::before {
+  position:absolute; left:50%; top:50%; width:67%; height:auto; max-width:none; aspect-ratio:1;
+  transform:translate(-53%,-56%) rotate(-18deg) scale(var(--mirror-zoom,1));
+}
+.ng-mirror-face {
+  opacity:0; filter:grayscale(.85) blur(clamp(1.8px,.29vw,4px)) brightness(.57);
+  mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent),
+    radial-gradient(ellipse 64% 65% at 54% 53%,#000 61%,transparent 100%);
+  mask-composite:intersect;
+}
+.ng-reflection::before {
+  content:''; z-index:1; pointer-events:none; opacity:var(--mirror-glint,0);
+  background:var(--mirror-photo,none) center / contain no-repeat;
+  mask-image:radial-gradient(ellipse 3% 2% at 40% 32.5%,#000 35%,transparent 100%);
+}
+.ng-end-text,.ng-after {position:absolute;inset:auto 12px 14vh;text-align:center;margin:0;font:400 clamp(24px,3.2vw,46px)/1.12 var(--garage-serif);color:#b5aea5}
+.ng-after {inset:0;display:grid;place-items:center;opacity:0;transition:opacity 1.6s;color:#c04e43;font-size:clamp(36px,5.5vw,84px);pointer-events:none}
+#night-layers {pointer-events:none}
+#night-layers .ng-noise,#night-layers .ng-vignette,#night-layers .ng-scan {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:4}
+.ng-noise {mix-blend-mode:overlay;image-rendering:pixelated}
+.ng-vignette {background:radial-gradient(ellipse at center,transparent 36%,#050202dd)}
+.ng-scan {background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px)}
+#garage-scare {position:fixed;z-index:100;inset:0;overflow:hidden;display:none;place-items:center;pointer-events:none;background:#000}
+#garage-scare.on {display:grid}
+#garage-scare .ng-scare-stage {position:absolute;inset:-12px;display:grid;place-items:center;background:#000;animation:ng-shake .48s linear infinite}
+#garage-scare.on .ng-scare-stage::before {
+  content:''; position:absolute; inset:-25px;
+  background:center / cover no-repeat url('assets/garage-mask.webp');
+  filter:blur(20px) brightness(.32);
+}
+.ng-scare-face {
+  position:absolute; left:calc(50% - 3vw); top:calc(50% - 3vh);
+  translate:-50% -50%; width:min(132vw,136vh); max-width:none; height:auto;
+  transform-origin:54% 56%; animation:ng-lunge .9s cubic-bezier(.22,.82,.32,1) forwards;
+  mask-image:linear-gradient(transparent,#000 9% 91%,transparent),
+    linear-gradient(90deg,transparent,#000 8% 92%,transparent),
+    radial-gradient(ellipse 73% 69% at 55% 52%,#000 68%,transparent 100%);
+  mask-composite:intersect;
+}
+@keyframes ng-flick {0%,48%,100%{opacity:1}47%{opacity:.87}73%{opacity:.94}}
+@keyframes ng-blink {50%{opacity:0}}
+@keyframes ng-lunge {0%{transform:scale(.84)}30%{transform:scale(1.1) translate(-.5%,.4%)}40%{transform:scale(1.04) translate(.6%,-.5%)}55%{transform:scale(1.09) translate(-.9%,0)}100%{transform:scale(1.12)}}
+@keyframes ng-shake {20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-5px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(6px,3px)}}
+@keyframes ng-fade {from{opacity:0}to{opacity:1}}
+@media(max-width:700px) {
+  .ng-camera-wrap {width:calc(100% - 36px)}
+  .ng-camera-head {display:block;margin-bottom:18px}
+  .ng-hud-tag {display:none}
+  .ng-reflection {width:83vw}
+  .ng-term {width:calc(100% - 36px);font-size:clamp(11px,3.1vw,14px)}
+}
+@media(max-height:630px) and (orientation:landscape) {
+  .ng-term {font-size:min(2.5vh,13px);line-height:1.35}
+  .ng-term-title {padding-bottom:.4em;margin-bottom:.4em}
+  .ng-line.ng-big {font-size:1.35em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ng-camera-image,.ng-hud-rec::before,.ng-cursor,#garage-scare .ng-scare-stage {animation:none}
+  .ng-scare-face,#garage-scare.on .ng-scare-stage::before {animation:ng-fade .6s ease both}
+  .ng-eye-words p {transition:none}
+}

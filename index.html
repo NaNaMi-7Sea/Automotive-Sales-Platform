@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f7">
+  <title>Hearthly Motors | 二手车展厅</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="showroom.css">
+  <link rel="stylesheet" href="dialogs.css">
+  <link rel="stylesheet" href="garage.css">
+  <script src="showroom.js" defer></script>
+  <script src="inventory.js" defer></script>
+  <script src="garage.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="15" rx="2"/><path d="M7 3v5m10-5v5M3 11h18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  </svg>
+  <a href="#inventory" class="skip" data-t="skip">跳到车源</a>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <a class="brand" href="#top" aria-label="Hearthly Motors">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Hearthly<span class="brand-second"> Motors</span></span>
+      </a>
+      <nav id="main-nav" aria-label="导航">
+        <a href="#inventory" data-t="navInventory">在售车辆</a>
+        <a href="#inspection" data-t="navInspection">车况检测</a>
+        <a href="#how" data-t="navHow">购车流程</a>
+        <a href="#faq" data-t="navFaq">常见问题</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang" class="lang-button" type="button"><svg class="ui-icon"><use href="#i-globe"/></svg><span>EN</span></button>
+        <button id="sound" type="button" aria-pressed="true" data-sound-state="pending"><svg class="ui-icon" aria-hidden="true"><use class="sound-on" href="#i-sound"/><use class="sound-off" href="#i-mute"/></svg><span data-sound-label>环境音：待播放</span></button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav"><svg class="ui-icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="top" class="hero" data-d="0" data-bg="#f7f8f7" data-fg="#152128" data-ac="#226692">
+      <div class="shell hero-grid">
+        <div class="hero-title">
+          <div class="eyebrow"><span class="speed-rule" aria-hidden="true"></span><span data-t="featured">本期主推</span><span class="eyebrow-divider"></span>Chevrolet</div>
+          <h1 aria-label="Chevrolet Corvette C8 Stingray Z51"><span>Corvette C8</span><em>Stingray Z51</em></h1>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/corvette-garage.webp" width="1600" height="900" fetchpriority="high" alt="车库中的蓝色 Chevrolet Corvette C8 Stingray Z51，车尾视角" data-alt="corvette">
+          <figcaption>
+            <span class="paint-id"><i aria-hidden="true"></i><span data-t="paint">蓝色</span></span>
+            <span class="key-status"><i aria-hidden="true"></i><span data-key-status>钥匙在展厅</span></span>
+          </figcaption>
+        </figure>
+        <div class="hero-details">
+          <p class="hero-description" data-t="description">6.2L 中置 V8，8 速双离合，Z51 性能套件。</p>
+          <dl class="hero-specs">
+            <div><dt data-t="year">年份</dt><dd data-feature="year">2021</dd></div>
+            <div><dt data-t="mileage">里程</dt><dd data-feature="mileage">18,600 km</dd></div>
+            <div><dt data-t="price">示例售价</dt><dd data-feature="price">¥798,000</dd></div>
+          </dl>
+          <div class="hero-buttons">
+            <button type="button" class="primary" data-open-car="corvette"><span data-t="view">查看这辆车</span><svg class="ui-icon"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="secondary" data-book-car="corvette"><svg class="ui-icon"><use href="#i-calendar"/></svg><span data-t="book">预约看车</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="inventory" class="inventory section-block" data-d="0" data-bg="#f7f8f7" data-fg="#152128" data-ac="#226692">
+      <div class="shell">
+        <div class="section-heading"><div><h2 data-t="inventory">在售车辆</h2></div><p class="inventory-count"><span class="blue-dot"></span><span data-t="count">3 辆示例车源</span></p></div>
+        <div id="cars-grid"></div>
+      </div>
+    </section>
+    <section id="inspection" class="section-block inspection" data-d=".04" data-bg="#eef2f2" data-fg="#152128" data-ac="#226692">
+      <div class="shell inspection-grid">
+        <div>
+          <p class="eyebrow"><span class="speed-rule"></span>Corvette C8 · Z51</p>
+          <h2 data-t="inspection">车况检测记录</h2>
+          <p class="intro" data-t="inspectIntro">翻阅这辆 Corvette 在展厅的当日记录。看车时，可以按同样的顺序逐项复核。</p>
+          <button type="button" class="text-link" data-open-car="corvette"><span data-t="seeFile">查看完整车源档案</span><svg class="ui-icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="inspection-list">
+          <div><time>09:10</time><div><h3 data-t="insBody">车身与漆面</h3><p data-t="insBodyCopy">在自然光下检查前唇、侧进气口和轮圈边缘。</p></div></div>
+          <div><time>11:45</time><div><h3 data-t="insCabin">座舱检测</h3><p data-t="insCabinCopy">HEU-02 暖风复测通过。录音开头有三声轻响，已标记为工位旁的暖气管。</p></div></div>
+          <div><time>16:20</time><div><h3 data-t="insCare">保养记录</h3><p data-t="insCareCopy">整理机油与滤芯更换记录，将钥匙交回展厅。</p></div></div>
+          <div data-night-record hidden>
+            <time>03:14</time>
+            <div>
+              <h3 data-night-record-text></h3>
+              <p data-t="insRecording">调出『哈尔滨·松花江边老楼』冬季环境音样带。前三声是暖气管。第四声在车里。</p>
+              <dl class="inspection-review">
+                <div><dt data-t="trainingLabel">训练记录</dt><dd data-t="trainingNote">只用白天机位训练。留出的夜班机位：Plano, TX。</dd></div>
+                <div><dt data-t="oodLabel">OOD 检测</dt><dd data-t="oodNote">红外切换造成分布偏移。本帧转人工复核。</dd></div>
+                <div><dt data-t="reviewerLabel">Reviewer #2</dt><dd data-t="reviewerNote">请按机位分别报告误报率。未采集敏感属性，公平性结论请删掉。另：空车为什么系着安全带？</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="how" class="section-block" data-d=".07" data-bg="#e8edef" data-fg="#152128" data-ac="#226692">
+      <div class="shell">
+        <h2 data-t="how">购车流程</h2>
+        <ol class="steps">
+          <li><h3 data-t="stepOne">挑选车源</h3><p data-t="stepOneCopy">对照照片、里程和售价，找到想亲自查看的车。</p></li>
+          <li><h3 data-t="stepTwo">查看档案</h3><p data-t="stepTwoCopy">打开详情，查看配置、保养记录和已知瑕疵。</p></li>
+          <li><h3 data-t="stepThree">预约到店</h3><p data-t="stepThreeCopy">为选中的车挑一个日期和时段，生成模拟预约确认。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section id="faq" class="section-block" data-d=".15" data-bg="#dce3e5" data-fg="#152128" data-ac="#226692">
+      <div class="shell faq-grid">
+        <h2 data-t="faq">常见问题</h2>
+        <div class="questions">
+          <details><summary data-t="q1">这些车辆可以实际购买吗？</summary><p data-t="a1">展厅中的售价、里程和车况都是演示数据。你可以浏览和模拟预约，页面不会收取订金。</p></details>
+          <details><summary data-t="q2">如何预约指定车辆？</summary><p data-t="a2">在对应车源详情中选择“预约看车”，选好日期和时段后即可查看本次模拟预约。</p></details>
+          <details><summary data-t="q3">看这辆 Corvette 时，有哪些使用痕迹值得留意？</summary><p data-t="a3">前唇下方有轻微擦痕，左前轮圈边缘有一处小划痕。到店时可以在自然光下看这两处。</p></details>
+        </div>
+      </div>
+    </section>
+    <section id="garage" data-d=".40" data-bg="#28353d" data-fg="#eef3f3" data-ac="#a2cddd"></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Hearthly Motors</span></a>
+    <a href="#top" data-t="back">返回展厅 ↑</a>
+  </div></footer>
+  <div id="dialogs"></div>
+  <div id="night-layers"></div>
+</body>
+</html>
